@@ -1,35 +1,38 @@
-# PS2 Joystick
+# PS2 Joystick Library
 
 Simple library for the PS2 Joystick for Arduino.
 
-<img width="256" src="https://oskolchip.ru/_sh/4/449.jpg" alt="ps2-joystick">
+Supported platform: **Arduino**, **ESP-IDF**.
 
-### Connection diagram
+### Connection
 
-<img src="tutorial.png" alt="ps2-joystick">
+| <img src="tutorial.png" alt="ps2-joystick"> |
+| --- |
 
 ### Methods:
 
-#### Setup
-Initialization of the PS2 joystick. TIP: Add pull-up resistors to avoid contact rattling.
-```cpp
-void initJoystick(uint8_t analog_x, uint8_t analog_y, uint8_t digital_button);
+Initializing the ps2 joystick.
+```c
+void joystick_init(uint8_t analog_x, uint8_t analog_y, uint8_t digital_button);
 ```
 
-#### Button state
-Returns a boolean value: true (1) if not pressed, false (0) if pressed.
-```cpp
-bool getJoyButton(void);
+Returns the X-axis
+```c
+uint16_t joystick_x(void);
 ```
 
-#### X axis
-Returns X axis.
-```cpp
-uint16_t getJoyX(void);
+Returns the Y-axis
+```c
+uint16_t joystick_y(void);
 ```
 
-#### Y axis
-Returns Y axis.
-```cpp
-uint16_t getJoyY(void);
+Returns the button status: 0 - not pressed, 1 - is pressed.
+```c
+uint8_t joystick_button(void);
 ```
+
+## Install
+To install the library in an **Arduino** project, follow the simple steps:
+1. Download the library .zip archive;
+2. Add the library via `Sketch` -> `Include Library` -> `Add .ZIP Library` in Arduino IDE;
+3. Congratulations - the library is installed.

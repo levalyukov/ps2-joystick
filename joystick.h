@@ -1,33 +1,38 @@
-#ifndef Joystick_h
-#define Joystick_h
+#pragma once
+#ifndef JOYSTICK_H
+#define JOYSTICK_H
 
-#include <Arduino.h>
 #include <stdint.h>
 #include <stdbool.h>
 
-uint8_t __x, __y, __button;
+#if defined(ARDUINO_ARCH_AVR) || defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_ARCH_ESP8266)
+#include <Arduino.h>
+#elif defined(ESP_PLATFORM)
+#include <driver/gpio.h>
+#include <driver/adc.h>
+#endif
 
-// Initialization of the PS2 joystick. TIP: Add pull-up resistors to avoid contact rattling.
-void initJoystick(uint8_t analog_x, uint8_t analog_y, uint8_t digital_button) {
-  __x = analog_x;
-  __y = analog_y;
-  __button = digital_button;
-  pinMode(__button, INPUT);
-};
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-// Returns a boolean value: true (1) if not pressed, false (0) if pressed.
-bool getJoyButton(void) {
-  return digitalRead(__button);
-};
+typedef struct {
+  uint8_t x,y,button;
+} joystick_t;
 
-// Returns X axis
-uint16_t getJoyX(void) {
-  return analogRead(__x);
-};
+extern joystick_t* joystick;
 
-// Returns Y axis
-uint16_t getJoyY(void) {
-  return analogRead(__y);
-};
+/* Initializing the ps2 joystick  */
+void joystick_init(uint8_t analog_x, uint8_t analog_y, uint8_t digital_button);
+/* Returns the X-axis */
+uint16_t joystick_x(void);
+/* Returns the Y-axis */
+uint16_t joystick_y(void);
+/* Returns the button status: 0 - not pressed, 1 - is pressed. */
+uint8_t joystick_button(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
