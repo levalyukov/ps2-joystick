@@ -5,7 +5,9 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#if defined(ARDUINO_ARCH_AVR) || defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_ARCH_ESP8266)
+#if defined(ARDUINO_ARCH_AVR)   || \
+    defined(ARDUINO_ARCH_ESP32) || \
+    defined(ARDUINO_ARCH_ESP8266)
   #include <Arduino.h>
 #elif defined(ESP_PLATFORM)
   #include <driver/gpio.h>
@@ -32,6 +34,8 @@ uint16_t joystick_x(void);
 uint16_t joystick_y(void);
 /* Returns the button status: 0 - not pressed, 1 - is pressed. */
 uint8_t joystick_button(void);
+/* Deinit the ps2 joystick */
+void joystick_deinit(void);
 
 #ifdef __cplusplus
 }
