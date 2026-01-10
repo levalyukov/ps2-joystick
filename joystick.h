@@ -6,7 +6,7 @@
 #include <stdbool.h>
 
 #if defined(ARDUINO_ARCH_AVR) || defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_ARCH_ESP8266)
-  include <Arduino.h>
+  #include <Arduino.h>
 #elif defined(ESP_PLATFORM)
   #include <driver/gpio.h>
   #include <driver/adc.h>
