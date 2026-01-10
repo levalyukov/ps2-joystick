@@ -31,6 +31,11 @@ Returns the button status: 0 - not pressed, 1 - is pressed.
 uint8_t joystick_button(void);
 ```
 
+Deinitialize the ps2 joystick
+```c
+void joystick_deinit(void);
+```
+
 ## Install
 To install the library in an **Arduino** project, follow the simple steps:
 1. Download the library .zip archive;
