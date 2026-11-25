@@ -1,76 +1,58 @@
 #include "joystick.h"
 
-joystick_t* joystick = NULL;
-void joystick_init(uint8_t analog_x, 
-  uint8_t analog_y, uint8_t digital_button) {
-  if (joystick) {
-    puts("The joystick has already been initialized."); 
-    return;
-  };
-  
-  joystick = malloc(sizeof(joystick_t));
-  if (!joystick) {
-    printf("Error while allocate struct joystick.");
-    return;
-  };
-
-  joystick->x = analog_x;
-  joystick->y = analog_y;
-  joystick->button = digital_button;
-
-#if defined(ARDUINO_ARCH_AVR)   || \
-    defined(ARDUINO_ARCH_ESP32) || \
-    defined(ARDUINO_ARCH_ESP8266)
-  pinMode(joystick->button, INPUT);
+void joystick_init(const joystick_t* joystick) 
+{
+#if defined(ARDUINO)
+	pinMode(joystick->pin_key, INPUT);
 #elif defined(ESP_PLATFORM)
-  adc1_config_width(ADC_WIDTH_BIT_12);
-  adc1_config_channel_atten(joystick->x, ADC_ATTEN_DB_12);
-  adc1_config_channel_atten(joystick->y, ADC_ATTEN_DB_12);
-  gpio_set_direction(joystick->button, GPIO_MODE_INPUT);
-#else
-  puts("Invalid platform. Supported platform: Arduino, ESP-IDF.");
+	adc1_config_width(ADC_WIDTH_BIT_12);
+	adc1_config_channel_atten(joystick->pin_x, ADC_ATTEN_DB_12);
+	adc1_config_channel_atten(joystick->pin_y, ADC_ATTEN_DB_12);
+	gpio_set_direction(joystick->pin_key, GPIO_MODE_INPUT);
 #endif
-};
+}
 
-uint16_t joystick_x(void) {
-#if defined(ARDUINO_ARCH_AVR)   || \
-    defined(ARDUINO_ARCH_ESP32) || \
-    defined(ARDUINO_ARCH_ESP8266)
-  return (joystick) ? analogRead(joystick->x) : 0;
+unsigned short joystick_x(const joystick_t* joystick) 
+{
+	unsigned short data = 0;
+#if defined(ARDUINO)
+  	data = analogRead(joystick->pin_x);
 #elif defined(ESP_PLATFORM)
-  return (joystick) ? adc1_get_raw(joystick->x) : 0;
-#else
-  return 0;
+  	data = adc1_get_raw(joystick->pin_x);
 #endif
-};
+	return(data);
+}
 
-uint16_t joystick_y(void) {
-#if defined(ARDUINO_ARCH_AVR)   || \
-    defined(ARDUINO_ARCH_ESP32) || \
-    defined(ARDUINO_ARCH_ESP8266)
-  return (joystick) ? analogRead(joystick->y) : 0;
+unsigned short joystick_y(const joystick_t* joystick) 
+{
+	unsigned short data = 0;
+#if defined(ARDUINO)
+  	data = analogRead(joystick->pin_y);
 #elif defined(ESP_PLATFORM)
-  return (joystick) ? adc1_get_raw(joystick->y) : 0;
-#else
-  return 0;
+  	data = adc1_get_raw(joystick->pin_y);
 #endif
-};
-uint8_t joystick_button(void) {
-#if defined(ARDUINO_ARCH_AVR)   || \
-    defined(ARDUINO_ARCH_ESP32) || \
-    defined(ARDUINO_ARCH_ESP8266)
-  return (joystick) ? !digitalRead(joystick->button) : 0;
-#elif defined(ESP_PLATFORM)
-  return (joystick) ? !gpio_get_level(joystick->button) : 0;
-#else
-  return 0;
-#endif
-};
+	return(data);
+}
 
-void joystick_deinit(void) {
-  if (joystick) {
-    free(joystick);
-    joystick = NULL;
-    puts("The joystick has been deinitialized.");
-  };
-};
+unsigned char joystick_button(const joystick_t* joystick) 
+{
+	unsigned char data = 0;
+#if defined(ARDUINO)
+  	data = !digitalRead(joystick->pin_key);
+#elif defined(ESP_PLATFORM)
+ 	data = !gpio_get_level(joystick->pin_key);
+#endif
+	return(data);
+}
+
+void joystick_deinit(const joystick_t* joystick) 
+{
+#if defined(ESP_PLATFORM)
+	(void)gpio_reset_pin(joystick->pin_x);
+	(void)gpio_reset_pin(joystick->pin_y);
+	(void)gpio_reset_pin(joystick->pin_key);
+	(void)gpio_set_direction(joystick->pin_x, GPIO_MODE_INPUT);
+	(void)gpio_set_direction(joystick->pin_y, GPIO_MODE_INPUT);
+	(void)gpio_set_direction(joystick->pin_key, GPIO_MODE_INPUT);
+#endif /* ESP_PLATFORM */
+}

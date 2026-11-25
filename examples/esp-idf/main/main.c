@@ -2,17 +2,21 @@
 #include "esp_task_wdt.h"
 #include <lib/joystick.h>
 
-#define JOYSTICK_X ADC1_CHANNEL_6
-#define JOYSTICK_Y ADC1_CHANNEL_7
-#define JOYSTICK_B GPIO_NUM_5
+void app_main(void) 
+{
+	const joystick_t joystick = {
+		.pin_x = ADC1_CHANNEL_6;
+		.pin_y = ADC1_CHANNEL_7;
+		.pin_button = GPIO_NUM_5;
+	};
 
-void app_main(void) {
-  esp_task_wdt_deinit(); /* deinit watchdog timer */
+	esp_task_wdt_deinit(); 
+	joystick_init(&joystick);
 
-  joystick_init(JOYSTICK_X, JOYSTICK_Y, JOYSTICK_B);
-  while (1) {
-    printf("X: %i, Y: %i, Button: %i\n",
-      joystick_x(), joystick_y(), joystick_button()
-    );
-  };
-};
+	while (1) 
+	{
+		(void)printf("X:\t%i\n", (int)joystick_y(&joystick));
+		(void)printf("Y:\t%i\n", (int)joystick_x(&joystick));
+		(void)printf("Button:\t%i\n", (int)joystick_button(&joystick));
+	}
+}

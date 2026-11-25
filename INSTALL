@@ -1,0 +1,11 @@
+For Arduino
+-----------
+
+1. Download the library .zip archive;
+2. Add the library via "Sketch" -> "Include Library" -> Add .ZIP Library in Arduino IDE;
+3. Congratulations - the library is installed.
+
+For ESP-IDF
+-----------
+
+In the configuration file CMakeLists.txt specify the files directory.

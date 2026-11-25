@@ -1,0 +1,17 @@
+        PS2 style joystick
+        ==================
+
+This is simple library for ps2 style 
+joystick for Arduino and ESP platform.
+
+Read ./INSTALL. License MIT.
+
+
+Connection diagram
+------------------
+
++----------+ -> GND - - - + - - - - <- To an GND pin
+|          | -> VCC       |         <- To an 3.3V/5V pin
+| Joystick | -> X         |         <- To an analog pin
+|          | -> Y         |         <- To an analog pin
++----------+ -> KEY - 1k resistor - <- To an digital pin
